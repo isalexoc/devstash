@@ -22,15 +22,15 @@
 
 Developers scatter their essential resources across many tools:
 
-| Resource | Where It Lives Today |
-|---|---|
-| Code snippets | VS Code, Notion |
-| AI prompts | Chat histories |
-| Context files | Buried in project folders |
-| Useful links | Browser bookmarks |
-| Documentation | Random folders |
-| Commands | `.txt` files, bash history |
-| Templates | GitHub Gists |
+| Resource      | Where It Lives Today       |
+| ------------- | -------------------------- |
+| Code snippets | VS Code, Notion            |
+| AI prompts    | Chat histories             |
+| Context files | Buried in project folders  |
+| Useful links  | Browser bookmarks          |
+| Documentation | Random folders             |
+| Commands      | `.txt` files, bash history |
+| Templates     | GitHub Gists               |
 
 This creates constant context switching, lost knowledge, and inconsistent workflows. DevStash consolidates everything into one place.
 
@@ -38,28 +38,28 @@ This creates constant context switching, lost knowledge, and inconsistent workfl
 
 ## Target Users
 
-| User Type | Core Need |
-|---|---|
-| **Everyday Developer** | Quickly grab snippets, prompts, commands, links |
-| **AI-First Developer** | Save & organize prompts, contexts, workflows, system messages |
-| **Content Creator / Educator** | Store code blocks, explanations, and course notes |
-| **Full-Stack Builder** | Collect patterns, boilerplates, and API examples |
+| User Type                      | Core Need                                                     |
+| ------------------------------ | ------------------------------------------------------------- |
+| **Everyday Developer**         | Quickly grab snippets, prompts, commands, links               |
+| **AI-First Developer**         | Save & organize prompts, contexts, workflows, system messages |
+| **Content Creator / Educator** | Store code blocks, explanations, and course notes             |
+| **Full-Stack Builder**         | Collect patterns, boilerplates, and API examples              |
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| **Framework** | [Next.js 15](https://nextjs.org/) / React 19 |
-| **Language** | TypeScript |
-| **Database** | [Neon](https://neon.tech/) (PostgreSQL) |
-| **ORM** | [Prisma 7](https://www.prisma.io/docs) |
-| **Auth** | [NextAuth v5](https://authjs.dev/) — Email/password + GitHub OAuth |
-| **File Storage** | [Cloudflare R2](https://developers.cloudflare.com/r2/) |
-| **AI** | OpenAI `gpt-4o-mini` |
-| **CSS** | [Tailwind CSS v4](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) |
-| **Caching** | Redis *(optional — evaluate when needed)* |
+| Layer            | Technology                                                                        |
+| ---------------- | --------------------------------------------------------------------------------- |
+| **Framework**    | [Next.js 15](https://nextjs.org/) / React 19                                      |
+| **Language**     | TypeScript                                                                        |
+| **Database**     | [Neon](https://neon.tech/) (PostgreSQL)                                           |
+| **ORM**          | [Prisma 7](https://www.prisma.io/docs)                                            |
+| **Auth**         | [NextAuth v5](https://authjs.dev/) — Email/password + GitHub OAuth                |
+| **File Storage** | [Cloudflare R2](https://developers.cloudflare.com/r2/)                            |
+| **AI**           | OpenAI `gpt-4o-mini`                                                              |
+| **CSS**          | [Tailwind CSS v4](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) |
+| **Caching**      | Redis _(optional — evaluate when needed)_                                         |
 
 > ⚠️ **DB Rule**: Never use `db push` or manually alter the database schema. All changes must go through Prisma migrations (`prisma migrate dev` → `prisma migrate deploy`).
 
@@ -191,7 +191,7 @@ Items are the core unit of DevStash. Each item has a **type**, optional **tags**
 ### B. Collections
 
 - Items can belong to **multiple collections** simultaneously
-  - *e.g. a React snippet can live in both "React Patterns" and "Interview Prep"*
+  - _e.g. a React snippet can live in both "React Patterns" and "Interview Prep"_
 - Collection cards are **color-coded** based on the dominant item type they contain
 - Collections support **favorites**
 
@@ -210,14 +210,14 @@ Full-text search across:
 - GitHub OAuth
 - Powered by NextAuth v5
 
-### E. AI Features *(Pro only — mocked for all users during development)*
+### E. AI Features _(Pro only — mocked for all users during development)_
 
-| Feature | Description |
-|---|---|
-| **Auto-tag suggestions** | Suggests relevant tags based on item content |
-| **AI Summaries** | One-line summary of an item |
-| **Explain This Code** | Plain-English explanation of a code snippet |
-| **Prompt Optimizer** | Rewrites AI prompts for clarity and effectiveness |
+| Feature                  | Description                                       |
+| ------------------------ | ------------------------------------------------- |
+| **Auto-tag suggestions** | Suggests relevant tags based on item content      |
+| **AI Summaries**         | One-line summary of an item                       |
+| **Explain This Code**    | Plain-English explanation of a code snippet       |
+| **Prompt Optimizer**     | Rewrites AI prompts for clarity and effectiveness |
 
 ### F. Other Features
 
@@ -233,15 +233,15 @@ Full-text search across:
 
 These system types are built-in and cannot be modified by users. Custom types will be added later as a Pro feature.
 
-| Type | Icon | Color | Hex | Content Kind |
-|---|---|---|---|---|
-| `snippet` | `Code` | Blue | `#3b82f6` | `text` |
-| `prompt` | `Sparkles` | Purple | `#8b5cf6` | `text` |
-| `note` | `StickyNote` | Yellow | `#fde047` | `text` |
-| `command` | `Terminal` | Orange | `#f97316` | `text` |
-| `file` | `File` | Gray | `#6b7280` | `file` *(Pro)* |
-| `image` | `Image` | Pink | `#ec4899` | `file` *(Pro)* |
-| `link` | `Link` | Emerald | `#10b981` | `url` |
+| Type      | Icon         | Color   | Hex       | Content Kind   |
+| --------- | ------------ | ------- | --------- | -------------- |
+| `snippet` | `Code`       | Blue    | `#3b82f6` | `text`         |
+| `prompt`  | `Sparkles`   | Purple  | `#8b5cf6` | `text`         |
+| `note`    | `StickyNote` | Yellow  | `#fde047` | `text`         |
+| `command` | `Terminal`   | Orange  | `#f97316` | `text`         |
+| `file`    | `File`       | Gray    | `#6b7280` | `file` _(Pro)_ |
+| `image`   | `Image`      | Pink    | `#ec4899` | `file` _(Pro)_ |
+| `link`    | `Link`       | Emerald | `#10b981` | `url`          |
 
 > Icons reference [Lucide React](https://lucide.dev/icons/).
 
@@ -264,7 +264,7 @@ These system types are built-in and cannot be modified by users. Custom types wi
 - Unlimited collections
 - `file` and `image` types
 - File & image uploads (Cloudflare R2)
-- Custom item types *(coming later)*
+- Custom item types _(coming later)_
 - All AI features
 - Export data (JSON / ZIP)
 - Priority support
@@ -284,6 +284,13 @@ Payments via **Stripe**. User model stores `stripeCustomerId` and `stripeSubscri
 - Clean typography, generous whitespace
 - Subtle borders and shadows
 - Syntax highlighting for code blocks
+
+## Screenshots
+
+refer to the screenshots bellow as a base for the dashboard UI. It does not have to be exact. Use it as a reference
+
+@context/screenshots/dashboard-ui-main.png
+@context/screenshots/dashboard-ui-drawer.png
 
 ### Layout
 
@@ -321,27 +328,27 @@ Payments via **Stripe**. User model stores `stripeCustomerId` and `stripeSubscri
 
 ## Routes & URL Structure
 
-| Route | Description |
-|---|---|
-| `/` | Dashboard / Home |
-| `/items` | All items |
-| `/items/snippets` | Snippets only |
-| `/items/prompts` | Prompts only |
-| `/items/commands` | Commands only |
-| `/items/notes` | Notes only |
-| `/items/files` | Files only *(Pro)* |
-| `/items/images` | Images only *(Pro)* |
-| `/items/links` | Links only |
-| `/collections` | All collections |
-| `/collections/[id]` | Single collection view |
-| `/settings` | User settings, export, billing |
-| `/api/items` | CRUD API for items |
-| `/api/collections` | CRUD API for collections |
-| `/api/upload` | File upload endpoint (R2) |
-| `/api/ai/tag` | AI auto-tag endpoint |
-| `/api/ai/explain` | AI explain code endpoint |
-| `/api/ai/summarize` | AI summarize endpoint |
-| `/api/ai/optimize-prompt` | AI prompt optimizer endpoint |
+| Route                     | Description                    |
+| ------------------------- | ------------------------------ |
+| `/`                       | Dashboard / Home               |
+| `/items`                  | All items                      |
+| `/items/snippets`         | Snippets only                  |
+| `/items/prompts`          | Prompts only                   |
+| `/items/commands`         | Commands only                  |
+| `/items/notes`            | Notes only                     |
+| `/items/files`            | Files only _(Pro)_             |
+| `/items/images`           | Images only _(Pro)_            |
+| `/items/links`            | Links only                     |
+| `/collections`            | All collections                |
+| `/collections/[id]`       | Single collection view         |
+| `/settings`               | User settings, export, billing |
+| `/api/items`              | CRUD API for items             |
+| `/api/collections`        | CRUD API for collections       |
+| `/api/upload`             | File upload endpoint (R2)      |
+| `/api/ai/tag`             | AI auto-tag endpoint           |
+| `/api/ai/explain`         | AI explain code endpoint       |
+| `/api/ai/summarize`       | AI summarize endpoint          |
+| `/api/ai/optimize-prompt` | AI prompt optimizer endpoint   |
 
 ---
 
