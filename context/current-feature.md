@@ -19,3 +19,5 @@ Not Started
 ## History
 
 <!-- Keep this updated. Earliest to latest -->
+
+- 2026-05-22: Completed — Dashboard UI Phase 1: ShadCN initialized, `/dashboard` route, dark mode by default, top bar with search + buttons, sidebar/main placeholders
