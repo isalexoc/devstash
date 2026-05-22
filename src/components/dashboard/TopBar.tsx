@@ -1,11 +1,24 @@
-import { Search, Plus, Database } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+'use client';
 
-export function TopBar() {
+import { Search, Plus, Database, Menu } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+
+interface TopBarProps {
+  onMobileMenuClick?: () => void;
+}
+
+export function TopBar({ onMobileMenuClick }: TopBarProps) {
   return (
     <header className="flex items-center justify-between h-14 px-4 border-b border-border bg-background shrink-0">
       <div className="flex items-center gap-2 w-48">
+        <button
+          onClick={onMobileMenuClick}
+          className="md:hidden flex items-center justify-center w-8 h-8 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Open navigation"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
         <div className="flex items-center justify-center w-7 h-7 rounded-md bg-primary text-primary-foreground">
           <Database className="w-4 h-4" />
         </div>
